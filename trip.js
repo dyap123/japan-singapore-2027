@@ -128,8 +128,8 @@ const FOOD=[
 const BOOK=[
 ['Tokyo, book now',[
 ['sky','Shibuya Sky','Wed Jan 6, 8 PM','Goes on sale two weeks ahead, so it is already selling.','https://www.shibuya-scramble-square.com/sky/ticket/',6,'shibuyasky'],
-['team','teamLab Borderless','Thu Jan 7, 2 PM','Pick Borderless in Azabudai, not Planets in Toyosu.','https://www.teamlab.art/e/tokyo/',7,'teamlab'],
-['moffu','Capybara Cafe Moffu','Fri Jan 8, 3 PM','The Harajuku cafe.','https://capybaracafemoffu.com/en',8,'moffu'],
+['team','teamLab Borderless','Thu Jan 7, 2 PM','Pick Borderless in Azabudai, not Planets in Toyosu.','https://www.teamlab.art/e/tokyo/',7,'teamlab',true],
+['moffu','Capybara Cafe Moffu','Fri Jan 8, 3 PM','Next to book. ¥4,000 each, prepaid, 30 minutes. No refunds or changes. Entry opens 5 minutes before.','https://www.tablecheck.com/en/shops/capibaramoffu-takeshitastreet/reserve',8,'moffu'],
 ['happo','Seafood Buffet Ginza Happo','Tue Jan 5','Check the time on your confirmation.','',5,'happo',true]]],
 ['Tokyo, closer to the day',[
 ['studio','Confirm the tattoo appointment','Wed Jan 6, 11 AM','Ask how long it should take. The rest of the day depends on it.','',6,'studio'],
@@ -138,6 +138,12 @@ const BOOK=[
 ['Singapore, later',[
 ['ns','Night Safari','Fri Jan 15, evening','Timed entry.','https://www.mandai.com/en/night-safari.html',15,'nightsafari']]]
 ];
+// Actual spend, totals for two people: [id, what, amount, currency]
+const SPEND=[
+['team','teamLab Borderless, 2 tickets',9200,'JPY']
+];
+// Backup exchange rates (per 1 US dollar), used until the phone fetches today's
+const RATES={JPY:162.46,SGD:1.3022,day:'Dec 31, 2026'};
 const TODO=[
 ['Fix in the plan',[
 ['wagyu','Pick a real Friday dinner','Wagyu Mafia is members only by its own site. Udon Shin is close to Shinjuku Station.'],

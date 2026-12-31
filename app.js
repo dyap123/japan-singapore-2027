@@ -39,14 +39,14 @@ function draw(){
  bounds=pts.length?L.latLngBounds(pts):L.latLngBounds(sg?[[1.25,103.77],[1.4,104]]:[[35.65,139.69],[35.72,139.8]]);fit()}
 const fit=()=>{map.invalidateSize();map.fitBounds(bounds,{padding:[34,34],maxZoom:16,animate:false})};
 function show(v,d){view=v;if(d)cur=d;
- for(const s of['day','food','book','todo'])$(s).hidden=s!==v;$('days').style.display=v==='day'?'':'none';
+ for(const s of['day','food','book','spend','todo'])$(s).hidden=s!==v;$('days').style.display=v==='day'?'':'none';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
  if(v==='day'){$('days').querySelectorAll('button').forEach(b=>{const on=+b.dataset.d===cur;b.setAttribute('aria-current',on);if(on)$('days').scrollLeft=b.offsetLeft-$('days').clientWidth/2+30});plan();draw()}}
-const route=()=>{const h=location.hash.slice(1),m=h.match(/^jan-(\d+)$/);if(m&&DAYS.some(x=>x.d===+m[1]))show('day',+m[1]);else if(h==='food')show('food');else if(h==='bookings')show('book');else if(h==='to-sort')show('todo');else{const n=new Date(),t=n.getFullYear()===2027&&n.getMonth()===0?n.getDate():0;show('day',t>=3&&t<=20?t:4)}};
+const route=()=>{const h=location.hash.slice(1),m=h.match(/^jan-(\d+)$/);if(m&&DAYS.some(x=>x.d===+m[1]))show('day',+m[1]);else if(h==='food')show('food');else if(h==='bookings')show('book');else if(h==='spend')show('spend');else if(h==='to-sort')show('todo');else{const n=new Date(),t=n.getFullYear()===2027&&n.getMonth()===0?n.getDate():0;show('day',t>=3&&t<=20?t:4)}};
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 $('days').innerHTML=DAYS.map(x=>`<button data-d="${x.d}" aria-label="${x.w} January ${x.d}, ${esc(x.t)}">${x.w}<b>${x.d}</b></button>`).join('');
 $('days').onclick=e=>{const b=e.target.closest('button');if(b)go('jan-'+b.dataset.d)};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go({day:'jan-'+cur,food:'food',book:'bookings',todo:'to-sort'}[b.dataset.v])};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go({day:'jan-'+cur,food:'food',book:'bookings',spend:'spend',todo:'to-sort'}[b.dataset.v])};
 $('plan').onclick=e=>{const b=e.target.closest('button.num');if(b&&pins[b.dataset.n]){const m=pins[b.dataset.n];map.setView(m.getLatLng(),16);m.openPopup()}};
 $('fit').onclick=()=>map&&bounds&&fit();
 const areas=[...new Set(FOOD.map(f=>f[0]))];
@@ -58,6 +58,18 @@ function tally(){const n=allB.filter(booked).length;$('count').textContent=`${n}
 $('books').onchange=e=>{save(e.target.id.slice(2),e.target.checked);tally()};books();
 $('todos').innerHTML=TODO.map(([t,x])=>`<h2>${esc(t)}</h2>${x.map(([k,a,b])=>`<label class="todo"><input type="checkbox" id="t-${k}" ${done[k]?'checked':''}><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>`).join('')}`).join('');
 $('todos').onchange=e=>save(e.target.id.slice(2),e.target.checked);
+let mine=[],fx=RATES;try{mine=JSON.parse(localStorage.getItem('jp27-spend'))||[];fx=JSON.parse(localStorage.getItem('jp27-fx'))||RATES}catch{}
+if(!Array.isArray(mine))mine=[];if(!(fx.JPY>0&&fx.SGD>0))fx=RATES;
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},usd=(a,c)=>c==='USD'?a:a/fx[c];
+const $$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),raw=(a,c)=>({JPY:'¥',SGD:'S$',USD:'$'})[c]+a.toLocaleString('en-US',{maximumFractionDigits:2});
+function conv(){$('cr').textContent=$$(usd(Math.max(0,+$('cv').value||0),$('cc').value));$('rate').textContent=`$1 = ¥${fx.JPY.toFixed(2)} or S$${fx.SGD.toFixed(3)}. Rate from ${fx.day}. Your card may charge a little more.`}
+function spend(){const all=[...SPEND,...mine],t=all.reduce((s,x)=>s+usd(x[2],x[3]),0);$('total').textContent=$$(t);$('per').textContent=`${$$(t/2)} each, from ${all.length} ${all.length===1?'cost':'costs'} so far. Yen and Singapore dollars use the rate below.`;
+ $('spends').innerHTML=all.map((x,i)=>`<div class="sp"><div><b>${esc(x[1])}</b><span>${esc(raw(x[2],x[3]))}</span></div><b>${$$(usd(x[2],x[3]))}</b>${i>=SPEND.length?`<button data-i="${i-SPEND.length}" aria-label="Remove ${esc(x[1])}">×</button>`:'<i></i>'}</div>`).join('');conv()}
+$('cv').oninput=$('cc').onchange=conv;
+$('sf').onsubmit=e=>{e.preventDefault();const a=+$('sa').value,n=$('sn').value.trim();if(!n||!(a>0))return;mine.push(['m',n,a,$('sc').value]);keep('jp27-spend',mine);$('sn').value=$('sa').value='';spend()};
+$('spends').onclick=e=>{const b=e.target.closest('button');if(b&&confirm('Remove this cost?')){mine.splice(+b.dataset.i,1);keep('jp27-spend',mine);spend()}};
+spend();
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{if(d.rates.JPY>0&&d.rates.SGD>0){fx={JPY:d.rates.JPY,SGD:d.rates.SGD,day:new Date(d.time_last_update_unix*1000).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};keep('jp27-fx',fx);spend()}}).catch(()=>{});
 addEventListener('hashchange',route);food();route();
 const get=f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()});
 if(window.L){

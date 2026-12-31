@@ -47,9 +47,12 @@ ol{list-style:none;margin:14px 0 0;padding:0}
 .todo{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer}.todo input{width:24px;height:24px;margin:10px 0 0 4px;accent-color:var(--pink)}.todo b{display:block}.todo span{color:var(--dim);font-size:15px}.todo:has(:checked){opacity:.5}
 .bk{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)}.bk .todo{border:0}.bk .when{color:var(--yel);display:block;font-weight:600}.bk .go{padding:0 4px 0 12px}
 #bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden;margin:4px 0 0}#bar i{display:block;height:100%;background:var(--cyan)}
+.big{font-size:32px;font-weight:800;line-height:1.15;margin:4px 0;color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 150px;gap:8px}
+input:not([type=checkbox]),select{font:inherit;width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#sf{display:grid;gap:8px;max-width:560px}#sf .add{min-height:48px;border-radius:12px;background:var(--pink);color:#1a0010;font-weight:800}.row{max-width:560px}
+.sp{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}.sp b,.sp span{overflow-wrap:anywhere}.sp span{display:block;color:var(--dim);font-size:15px}.sp button{min-width:44px;min-height:44px;color:var(--dim);font-size:22px}
 .bs{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--yel);margin-right:14px}.bs.ok{color:var(--cyan)}
 nav{flex:none;display:flex;background:var(--soft);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;min-height:56px;font-weight:600;font-size:15px;color:var(--dim)}nav [aria-current=true]{color:var(--pink);box-shadow:inset 0 3px var(--pink)}
+nav button{flex:1;min-height:56px;padding:0 2px;font-weight:600;font-size:14px;color:var(--dim)}nav [aria-current=true]{color:var(--pink);box-shadow:inset 0 3px var(--pink)}
 .pin{display:grid!important;place-items:center;border-radius:50%;background:var(--ink);color:#1a0010;font:800 13px Inter,sans-serif;border:2px solid #08020F}.pin.add{background:var(--yel)}
 .stn{color:#fff;background:#08020fd9;border:0;box-shadow:none;font:600 11px Inter,sans-serif;padding:1px 5px;border-radius:4px}.stn:before{display:none}
 .leaflet-container{font:14px Inter,sans-serif}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
@@ -62,9 +65,13 @@ nav button{flex:1;min-height:56px;font-weight:600;font-size:15px;color:var(--dim
 <section id="day"><div id="mapbox"><div id="map"></div><button id="fit">Whole day</button></div><div id="plan" tabindex="-1"></div></section>
 <section id="food" hidden><div class="wrap"><h1>Food spots</h1><p class="dim">Every place from your Food Spots tab, Brain Dump and Planner. Hours come from listings found on Dec 30, so check on the day.</p><div class="chips" id="areas"></div><div id="foods"></div></div></section>
 <section id="book" hidden><div class="wrap"><h1>Bookings</h1><p class="dim"><b id="count"></b> Tick each one once it is reserved. Ticks are saved on this phone only.</p><div id="bar"><i></i></div><div id="books"></div><h2>No booking needed</h2><p class="dim">Queue on the day for Menchirashi, Udon Shin and Tsujihan. The Shinjuku sunset view is free.</p></div></section>
+<section id="spend" hidden><div class="wrap"><h1>Actual spend</h1><p class="big" id="total"></p><p class="dim" id="per"></p>
+<h2>Convert to US dollars</h2><div class="row"><input id="cv" type="number" inputmode="decimal" min="0" step="any" value="1000" aria-label="Amount to convert"><select id="cc" aria-label="Currency to convert"><option value="JPY">¥ Yen</option><option value="SGD">S$ SGD</option></select></div><p class="big" id="cr" aria-live="polite"></p><p class="dim" id="rate"></p>
+<h2>What you've paid</h2><div id="spends"></div>
+<h2>Add a cost</h2><form id="sf"><input id="sn" required maxlength="60" placeholder="What was it?" aria-label="What was it"><div class="row"><input id="sa" type="number" inputmode="decimal" min="0.01" step="any" required placeholder="Total for both of you" aria-label="Amount"><select id="sc" aria-label="Currency"><option value="JPY">¥ Yen</option><option value="SGD">S$ SGD</option><option value="USD">$ USD</option></select></div><button class="add">Add</button></form><p class="dim">Costs you add are saved on this phone only.</p></div></section>
 <section id="todo" hidden><div class="wrap"><h1>To sort out</h1><p class="dim">What's missing or doesn't line up, most urgent first. Ticks are saved on this phone only.</p><div id="todos"></div><h2>Offline files</h2><p><a class="go" href="offline/Tokyo-offline-maps.pdf">Tokyo maps (PDF)</a><br><a class="go" href="offline/Singapore-offline-maps.pdf">Singapore maps (PDF)</a><br><a class="go" href="offline/trip-pins.kml">Pins for a maps app (KML)</a></p></div></section>
 </main>
-<nav><button data-v="day">Days</button><button data-v="food">Food</button><button data-v="book">Bookings</button><button data-v="todo">To sort out</button></nav>
+<nav><button data-v="day">Days</button><button data-v="food">Food</button><button data-v="book">Bookings</button><button data-v="spend">Spend</button><button data-v="todo">To do</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="trip.js"></script>
 <script src="app.js"></script>
