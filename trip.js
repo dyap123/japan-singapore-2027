@@ -19,7 +19,7 @@ const DAYS=[
 ['3 PM','Itoya and Gentle Monster','itoya',1,'Itoya is the stationery tower.'],
 ['4 PM','Ginza Six','ginza6',1,''],
 ['5 to 7 PM','Uniqlo Ginza','uniqlo',1,'Carry your passport for tax-free shopping.'],
-['8 PM','Seafood Buffet Ginza Happo','happo',1,'Crab buffet, roughly ¥10,000 to ¥12,500 each. Go by the time on your confirmation.'],
+['8 PM','Seafood Buffet Ginza Happo','happo',1,'Crab buffet, roughly ¥10,000 to ¥12,500 each. Pay on the day. Go by the time on your confirmation.'],
 ['Late','Iroriya salmon roe bowl','iroriya',0,'Your 2 AM note. Weeknights it is listed 6 PM to 3 AM, dinner only. It would be a second dinner after Happo.']],h:3},
 {d:6,w:'Wed',c:'Tokyo',t:'Tattoo day, then Shibuya',s:'Ikebukuro in the morning, Harajuku and Shibuya after.',x:[
 ['8 AM','Akagi Shrine','akagi',1,'Quick snack on the way.'],
@@ -130,7 +130,7 @@ const BOOK=[
 ['sky','Shibuya Sky','Wed Jan 6, 8 PM','Goes on sale two weeks ahead, so it is already selling.','https://www.shibuya-scramble-square.com/sky/ticket/',6,'shibuyasky'],
 ['team','teamLab Borderless','Thu Jan 7, 2 PM','Pick Borderless in Azabudai, not Planets in Toyosu.','https://www.teamlab.art/e/tokyo/',7,'teamlab',true],
 ['moffu','Capybara Cafe Moffu','Fri Jan 8, 3 PM','Next to book. ¥4,000 each, prepaid, 30 minutes. No refunds or changes. Entry opens 5 minutes before.','https://www.tablecheck.com/en/shops/capibaramoffu-takeshitastreet/reserve',8,'moffu'],
-['happo','Seafood Buffet Ginza Happo','Tue Jan 5','Check the time on your confirmation.','',5,'happo',true]]],
+['happo','Seafood Buffet Ginza Happo','Tue Jan 5','Pay on the day, roughly ¥20,000 to ¥25,000 for two. Check the time on your confirmation.','',5,'happo',true]]],
 ['Tokyo, closer to the day',[
 ['studio','Confirm the tattoo appointment','Wed Jan 6, 11 AM','Ask how long it should take. The rest of the day depends on it.','',6,'studio'],
 ['skytree','Tokyo Skytree','Sat Jan 9, 11:30 AM','Only if you keep it in the plan.','https://www.tokyo-skytree.jp/en/',9,'skytree'],
