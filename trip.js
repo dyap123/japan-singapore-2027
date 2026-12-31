@@ -51,7 +51,7 @@ const DAYS=[
 ['11 AM','Menchirashi','menchirashi',1,'Carbonara udon. Doors listed at 11:30, and people queue from about 11.'],
 ['1 PM','Takeshita Street','takeshita',1,''],
 ['2 PM','Omotesando and Evisu','omotesando',1,'Evisu is on your shopping list. Stay in Harajuku, since Moffu is here.'],
-['3 PM','Capybara Cafe Moffu','moffu',1,'Sessions are about 30 minutes, listed at ¥4,000. Reserve.'],
+['3 PM','Capybara Cafe Moffu','moffu',1,'30 minutes. Be there by 2:50, because arriving late cuts your time.'],
 ['4:15 PM','Sunset from the Tokyo government building','tocho',3,'Free observatory. The sun sets about 4:45, so 5 PM is too late. Check it is open that day.'],
 ['5 PM','Meet a friend',0,0,'Pick a meeting spot. Shinjuku Station is too big to just say Shinjuku.'],
 ['6 PM','Dinner: Wagyu Mafia?',0,0,'','Its own site says the Tokyo restaurants are members only, and the address you saved is in Nishiazabu, not Shinjuku. Pick a Shinjuku dinner.'],
@@ -105,7 +105,7 @@ const FOOD=[
 ['Ikebukuro','Orion Shokudo','Ramen','','Fits the free time on Wednesday.','orion'],
 ['Ikebukuro','点心','Ramen','Wed 12 PM','Needs a full name or map link.',''],
 ['Harajuku and Shibuya','Menchirashi','Carbonara udon','Fri 11 AM','Listed 11:30 AM to 10 PM. Address is listed as 6-13-7, not 6-13-6.','menchirashi'],
-['Harajuku and Shibuya','Capybara Cafe Moffu','Animal cafe','Fri 3 PM','Reserve.','moffu'],
+['Harajuku and Shibuya','Capybara Cafe Moffu','Animal cafe','Fri 3 PM','Booked.','moffu'],
 ['Harajuku and Shibuya','Uobei Dogenzaka','Conveyor belt sushi','Wed 5 PM','','uobei'],
 ['Harajuku and Shibuya','Momo Paradise','Sukiyaki and shabu-shabu','Wed 5 PM','Alternative to Uobei.','q:Mo-Mo-Paradise Shibuya Tokyo'],
 ['Shinjuku','Udon Shin','Udon, sweet potato tempura','','Listed 11 AM to 10 PM with a ticket queue. A good Friday dinner in place of Wagyu Mafia.','udonshin'],
@@ -129,7 +129,7 @@ const BOOK=[
 ['Tokyo, book now',[
 ['sky','Shibuya Sky','Wed Jan 6, 8 PM','Goes on sale two weeks ahead, so it is already selling.','https://www.shibuya-scramble-square.com/sky/ticket/',6,'shibuyasky'],
 ['team','teamLab Borderless','Thu Jan 7, 2 PM','Pick Borderless in Azabudai, not Planets in Toyosu.','https://www.teamlab.art/e/tokyo/',7,'teamlab',true],
-['moffu','Capybara Cafe Moffu','Fri Jan 8, 3 PM','Next to book. ¥4,000 each, prepaid, 30 minutes. No refunds or changes. Entry opens 5 minutes before.','https://www.tablecheck.com/en/shops/capibaramoffu-takeshitastreet/reserve',8,'moffu'],
+['moffu','Capybara Cafe Moffu','Fri Jan 8, 3 PM','Paid. 30 minutes, no refunds or changes. Entry opens 5 minutes before, and arriving late cuts your time.','https://www.tablecheck.com/en/shops/capibaramoffu-takeshitastreet/reserve',8,'moffu',true],
 ['happo','Seafood Buffet Ginza Happo','Tue Jan 5','Pay on the day, roughly ¥20,000 to ¥25,000 for two. Check the time on your confirmation.','',5,'happo',true]]],
 ['Tokyo, closer to the day',[
 ['studio','Confirm the tattoo appointment','Wed Jan 6, 11 AM','Ask how long it should take. The rest of the day depends on it.','',6,'studio'],
@@ -140,7 +140,8 @@ const BOOK=[
 ];
 // Actual spend, totals for two people: [id, what, amount, currency]
 const SPEND=[
-['team','teamLab Borderless, 2 tickets',9200,'JPY']
+['team','teamLab Borderless, 2 tickets',9200,'JPY'],
+['moffu','Capybara Cafe Moffu, 2 people',8000,'JPY']
 ];
 // Backup exchange rates (per 1 US dollar), used until the phone fetches today's
 const RATES={JPY:162.46,SGD:1.3022,day:'Dec 31, 2026'};
