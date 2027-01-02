@@ -138,30 +138,41 @@ const BOOK=[
 ['Singapore, later',[
 ['ns','Night Safari','Fri Jan 15, evening','Timed entry.','https://www.mandai.com/en/night-safari.html',15,'nightsafari']]]
 ];
-// Actual spend, totals for two people: [id, what, amount, currency]
+// Costs already paid, totals for two: [id, what, amount, currency, budget line id]
 const SPEND=[
-['team','teamLab Borderless, 2 tickets',9200,'JPY'],
-['moffu','Capybara Cafe Moffu, 2 people',8000,'JPY']
+['team','teamLab Borderless, 2 tickets',9200,'JPY','teamlab'],
+['moffu','Capybara Cafe Moffu, 2 people',8000,'JPY','moffu']
+];
+// Budget for two in US dollars, from the sheet's Overview tab: [category, [[id, item, budget]]]
+const BUDGET=[
+['Flights',[['f1','San Jose to Tokyo',900],['f2','Tokyo to Singapore',662],['f3','Singapore to San Francisco',1145]]],
+['Stay',[['bnb','Tokyo Airbnb, 6 nights',350]]],
+['Food',[['tkfood','Tokyo food',650],['sgfood','Singapore food',800]]],
+['Activities',[['teamlab','teamLab Borderless',55],['moffu','Capybara cafe',0],['sky','Shibuya Sky',0],['fri','Shinjuku night out',200],['sat','Saturday sights',7],['gardens','Gardens by the Bay',72],['safari','Night Safari',0]]],
+['Shopping',[['ginza','Ginza shopping',500]]],
+['Getting around',[['tktrain','Tokyo trains',150],['sgtrain','Singapore trains',135]]],
+['Buffer',[['buffer','Souvenirs, eSIM, surprises',500]]]
 ];
 // Backup exchange rates (per 1 US dollar), used until the phone fetches today's
 const RATES={JPY:162.46,SGD:1.3022,day:'Dec 31, 2026'};
+// Starter tasks: [group, [[id, task, note, priority, due date]]]
 const TODO=[
 ['Fix in the plan',[
-['wagyu','Pick a real Friday dinner','Wagyu Mafia is members only by its own site. Udon Shin is close to Shinjuku Station.'],
-['tat','Cover the new tattoo for WARP','Listings say visible tattoos are refused. Bring original passports.'],
-['aki','Swap Thursday dinner and shopping','Several Akihabara shops are listed as closing at 8 PM.'],
-['tak','Choose one Takeshita Street visit','It is on Wednesday and Friday.'],
-['meet','Agree a meeting spot','Friday 5 PM.']]],
+['wagyu','Pick a real Friday dinner','Wagyu Mafia is members only by its own site. Udon Shin is close to Shinjuku Station.','med','2027-01-08'],
+['tat','Cover the new tattoo for WARP','Listings say visible tattoos are refused. Bring original passports.','high','2027-01-08'],
+['aki','Swap Thursday dinner and shopping','Several Akihabara shops are listed as closing at 8 PM.','med','2027-01-07'],
+['tak','Choose one Takeshita Street visit','It is on Wednesday and Friday.','low','2027-01-06'],
+['meet','Agree a meeting spot','Friday 5 PM.','med','2027-01-08']]],
 ['Before you fly',[
-['off','Check this app opens offline on both phones','Open it once on Wi-Fi, then try airplane mode. The PDFs below are the backup.'],
-['vjw','Visit Japan Web QR codes','Optional, and speeds up immigration and customs.'],
-['sgac','SG Arrival Card, from Fri Jan 8','Free on the ICA site, within 3 days of landing. Do one each, and check whether you need another after Johor.'],
-['esim','eSIMs, IC card and some yen','Set up Suica on your phone before landing.'],
-['ins','Travel insurance','Not mentioned anywhere in your sheet.']]],
+['off','Check this app opens offline on both phones','Open it once on Wi-Fi, then try airplane mode. The PDFs below are the backup.','high','2027-01-03'],
+['vjw','Visit Japan Web QR codes','Optional, and speeds up immigration and customs.','low','2027-01-03'],
+['sgac','SG Arrival Card, from Fri Jan 8','Free on the ICA site, within 3 days of landing. Do one each, and check whether you need another after Johor.','high','2027-01-09'],
+['esim','eSIMs, IC card and some yen','Set up Suica on your phone before landing.','high','2027-01-03'],
+['ins','Travel insurance','Not mentioned anywhere in your sheet.','high','2027-01-03']]],
 ['Still empty',[
-['sg','Singapore, Jan 11 to 19','Your Planner is blank. This app shows the ideas from your hidden Itinerary tab.'],
-['fam','Family address in Singapore','Add the nearest MRT station and I can draw routes from there.'],
-['names','Four food names to pin down','点心, Yoshino, Deca Sun 1 and Yayyoo Session.']]]
+['sg','Singapore, Jan 11 to 19','Your Planner is blank. This app shows the ideas from your hidden Itinerary tab.','low','2027-01-10'],
+['fam','Family address in Singapore','Add the nearest MRT station and I can draw routes from there.','low','2027-01-10'],
+['names','Four food names to pin down','点心, Yoshino, Deca Sun 1 and Yayyoo Session.','low','2027-01-07']]]
 ];
 // Lines: [short label, colour]
 const LINES={'KS-AE':['Keisei Access Express','#ff8a2b'],SKY:['Keisei Skyliner','#6f8dff'],T:['Tozai Line','#00a7cc'],H:['Hibiya Line','#c4c4ba'],G:['Ginza Line','#FF9500'],Y:['Yurakucho Line','#d6b684'],TJ:['Tobu Tojo Line','#5b9bff'],JY:['JR Yamanote Line','#B1CB39'],Z:['Hanzomon Line','#a78ff0'],JB:['JR Chuo-Sobu Line','#FFD700'],A:['Asakusa Line','#f06aac'],U:['Yurikamome','#4d9bf5'],DTL:['Downtown Line','#5a93ff'],TEL:['Thomson-East Coast Line','#c98449'],SE:['Sentosa Express','#ff9a5c'],walk:['Walk','#FF2E88'],car:['Taxi','#ffffff']};
